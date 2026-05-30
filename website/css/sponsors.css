@@ -1,0 +1,26 @@
+/* ============================================================
+   sponsors.css — Styles for the "Word From Our Sponsors" page
+
+   EDITING GUIDE:
+   - Adjust font-size on .sponsors-text to scale the body text
+   - The lang="zh" attribute on <html> triggers CJK line-breaking
+   ============================================================ */
+
+.sponsors-disclaimer {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--c-ink-light);
+  margin-bottom: var(--space-xl);
+  font-style: italic;
+}
+
+.sponsors-text {
+  max-width: 720px;
+  font-size: 1.05rem;
+  line-height: 2;
+}
+
+.sponsors-text p {
+  margin-bottom: var(--space-lg);
+  text-indent: 2em;
+}

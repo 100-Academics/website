@@ -1,0 +1,97 @@
+/* ============================================================
+   team.css — Styles for the "Meet the Ottomans" team page
+
+   EDITING GUIDE:
+   - To change card spacing, edit --team-gap below
+   - To change photo size, edit the max-width on .team-card__photo img
+   - Card layout uses CSS Grid — columns auto-fit from 220px
+   ============================================================ */
+
+:root {
+  --team-gap: 2.5rem;
+}
+
+/* --- Intro text under the heading --------------------------- */
+.team-intro {
+  font-size: 1.1rem;
+  color: var(--c-ink-light);
+  max-width: 520px;
+  margin-bottom: var(--space-xl);
+}
+
+/* --- Grid layout -------------------------------------------- */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--team-gap);
+}
+
+/* --- Individual card ---------------------------------------- */
+.team-card {
+  background: var(--c-card-bg);
+  border: 1px solid var(--c-rule);
+  padding: var(--space-lg);
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Photo -------------------------------------------------- */
+.team-card__photo {
+  width: 160px;
+  height: 160px;
+  margin: 0 auto var(--space-md);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--c-rule);
+  transition: border-color 0.3s ease;
+}
+
+.team-card:hover .team-card__photo {
+  border-color: var(--c-accent);
+}
+
+.team-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- Name --------------------------------------------------- */
+.team-card__name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin-bottom: var(--space-xs);
+  color: var(--c-ink);
+}
+
+/* --- Role (optional, appears under the name) ----------------- */
+.team-card__role {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-ink-light);
+  margin-bottom: var(--space-xs);
+}
+
+/* --- Tagline ------------------------------------------------ */
+.team-card__tagline {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--c-accent);
+  margin: 0;
+}
+
+/* --- Mobile adjustments ------------------------------------- */
+@media (max-width: 500px) {
+  .team-card__photo {
+    width: 120px;
+    height: 120px;
+  }
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects &mdash; 100% Academics</title>
+  <link rel="stylesheet" href="css/style.css">
+ </head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar__brand">100<span>%</span> Academics</a>
+      <button class="navbar__toggle" aria-label="Toggle menu" onclick="document.querySelector('.navbar__links').classList.toggle('open')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <ul class="navbar__links">
+        <li><a href="index.html" data-page="index">Home</a></li>
+        <li><a href="projects.html" data-page="projects">Projects</a></li>
+        <li><a href="ottomans.html" data-page="ottomans">Meet the Ottomans</a></li>
+        <li><a href="sponsors.html" data-page="sponsors">Sponsors</a></li>
+        <li><a href="about.html" data-page="about">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== PAGE CONTENT STARTS ========== -->
+  <main class="page-body">
+    <div class="container">
+
+      <h1 class="section-heading">All Projects</h1>
+
+      <p style="margin-bottom:var(--space-lg); color:var(--c-ink-light); max-width:640px;">
+        Everything we&rsquo;re building, from CAD AI bridges to Minecraft mods to security crawlers. All open source.
+      </p>
+
+      <div class="projects-grid">
+
+        <!-- OSCAR -->
+        <article class="project-card fade-up">
+          <h3 class="project-card__title">
+            <a href="project-oscar.html">OSCAR</a>
+          </h3>
+          <span class="project-card__tagline">OnShape-Synced to Copilot for Automated Reviews</span>
+          <p class="project-card__desc">
+            A bi-directional bridge between Onshape Part Studio and AI models like GitHub Copilot, OpenAI, and Claude. Send instructions, get FeatureScript snippets and design suggestions, then apply them directly in Onshape.
+          </p>
+          <div class="project-card__tags">
+            <span class="tag">TypeScript</span>
+            <span class="tag">HTML</span>
+            <span class="tag">Onshape</span>
+          </div>
+        </article>
+
+        <!-- Undertone -->
+        <article class="project-card fade-up">
+          <h3 class="project-card__title">
+            <a href="project-undertone.html">Undertone</a>
+          </h3>
+          <span class="project-card__tagline">Minecraft Mod &mdash; Work in Progress</span>
+          <p class="project-card__desc">
+            A NeoForge Minecraft mod. Currently built on the NeoForge mod template and actively in development. More details coming as the project takes shape.
+          </p>
+          <div class="project-card__tags">
+            <span class="tag">Java</span>
+            <span class="tag">NeoForge</span>
+            <span class="tag">Minecraft</span>
+          </div>
+        </article>
+
+        <!-- OSIRIS -->
+        <article class="project-card fade-up">
+          <h3 class="project-card__title">
+            <a href="project-osiris.html">OSIRIS</a>
+          </h3>
+          <span class="project-card__tagline">Open Security Intelligence Recursive Internet Scraper</span>
+          <p class="project-card__desc">
+            A cybersecurity-focused web crawler that discovers new domains across the internet without relying on search engines. Scores pages for security relevance, extracts CVE IDs, and outputs JSONL for ML/AI training.
+          </p>
+          <div class="project-card__tags">
+            <span class="tag">Python</span>
+            <span class="tag">Security</span>
+            <span class="tag">Crawler</span>
+          </div>
+        </article>
+
+        <!-- Meet the Ottomans -->
+        <article class="project-card fade-up">
+          <h3 class="project-card__title">
+            <a href="project-ottomans.html">Meet the Ottomans</a>
+          </h3>
+          <span class="project-card__tagline">APWH Game</span>
+          <p class="project-card__desc">
+            An AP World History game. Play as Bob Jefferson, the last descendant of Sultan Suleiman, and fight through 21 historical battles across 7 time periods to alter the course of the Ottoman Empire.
+          </p>
+          <div class="project-card__tags">
+            <span class="tag">TypeScript</span>
+            <span class="tag">Education</span>
+            <span class="tag">Game</span>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </main>
+  <!-- ========== PAGE CONTENT ENDS ========== -->
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; 2025 100% Academics &mdash; We make stuff, sometimes games.</span>
+      <span>
+        <a href="https://github.com/100-Academics" target="_blank" rel="noopener">GitHub</a>
+      </span>
+    </div>
+  </footer>
+
+</body>
+</html>
