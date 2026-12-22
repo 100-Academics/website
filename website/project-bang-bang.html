@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BANG_BANG &mdash; 100% Academics</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" aria-label="Primary">
+    <div class="container">
+      <a href="index.html" class="navbar__brand">100<span>%</span> Academics</a>
+      <div class="navbar__right">
+        <button class="navbar__toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <ul id="primary-nav" class="navbar__links">
+          <li><a href="index.html" data-page="index">Home</a></li>
+          <li><a href="projects.html" data-page="projects">Projects</a></li>
+          <li><a href="ottomans.html" data-page="ottomans">Meet the Ottomans</a></li>
+          <li><a href="sponsors.html" data-page="sponsors">Sponsors</a></li>
+          <li><a href="about.html" data-page="about">About</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== PAGE CONTENT STARTS ========== -->
+  <main class="page-body">
+    <div class="container">
+
+      <a class="back-link" href="projects.html">&larr; All Projects</a>
+
+      <div class="detail-header">
+        <h1 class="detail-header__title">BANG_BANG</h1>
+        <span class="detail-header__tagline">Walk-Forward NBA Team &amp; Player Projection Model</span>
+        <div class="detail-header__tags">
+          <span class="tag">Python</span>
+          <span class="tag">Polars</span>
+          <span class="tag">scikit-learn</span>
+          <span class="tag">NBA</span>
+        </div>
+      </div>
+
+      <div class="detail-body">
+
+        <div class="detail-content">
+          <h2>What It Does</h2>
+          <p>
+            A walk-forward NBA team win and player component (<code>PTS</code>, <code>REB</code>,
+            <code>AST</code>, <code>STL</code>, <code>BLK</code>) projection model for 1-month
+            to end-of-season horizons. Data is pulled keylessly via <code>nba_api</code> into
+            cached local Parquet files, and projections render into a standalone light/dark HTML
+            board.
+          </p>
+
+          <h2>Key Highlights</h2>
+          <ul>
+            <li><strong>Strict walk-forward evaluation</strong> &mdash; scored chronologically on the <code>2025-26</code> holdout with proper scoring rules (Brier score, log-loss, calibration error, MAE, bias, and Spearman &rho;)</li>
+            <li><strong>Calibrated team projections</strong> &mdash; blends offseason-regressed 538-style ELO (with back-to-back rest penalties and home-inclusive spread calibration) and a Log5 + empirical-Bayes Net Rating Pythagorean model</li>
+            <li><strong>Minute-weighted player projections</strong> &mdash; combines exponential-decay per-minute rates (<code>hl=28d</code>), schedule-aware team game counts, and an uncensored walk-forward minutes regression outer-joined onto Marcel so rookies and returning players are never dropped</li>
+            <li><strong>Live safety guards</strong> &mdash; aborts if cached game logs are more than 5 days stale and avoids swapping out carry-family arms on early-season noise</li>
+          </ul>
+
+          <h2>Benchmarks (2025-26 Holdout)</h2>
+          <ul>
+            <li><strong>Team full-season live A/B (n = 1,381)</strong> &mdash; shipped 50/50 <code>blend_elo_netrtg</code> reaches <strong>68.1%</strong> straight-up accuracy, <strong>0.2098</strong> Brier score, and <strong>0.6082</strong> log-loss</li>
+            <li><strong>Team post-warmup baselines (n = 1,220)</strong> &mdash; <code>elo_538</code> (fresh) hits <strong>0.2077</strong> Brier / <strong>0.6025</strong> log-loss, while <code>netrtg_pyth</code> hits <strong>68.9%</strong> accuracy (vs. 55.5% / 0.2476 Brier for <code>home_floor</code>)</li>
+            <li><strong>Player 30-day points (active &ge; 30 pool)</strong> &mdash; <code>per36_decay</code> + 50/50 minutes blend brings <code>2025-12-01</code> PTS MAE down to <strong>35.2</strong> (Spearman &rho; = <strong>0.773</strong>, vs. <code>per36_flat</code> 64.1 / <code>marcel</code> 47.1) and <code>2026-01-15</code> PTS MAE down to <strong>40.4</strong> (vs. 73.3 / 55.0)</li>
+          </ul>
+
+          <h2>Quick Start</h2>
+          <p>Requires Python 3.11+ and <code>uv</code>. No API key is needed for <code>nba_api</code>:</p>
+          <pre class="code-block"><code>uv sync
+uv run python scripts/fetch_seasons.py
+uv run python scripts/fetch_live.py 2026-27 1
+uv run python scripts/predict.py 2026-27
+uv run python scripts/board.py 2026-27</code></pre>
+
+          <a class="github-link" href="https://github.com/100-Academics/BANG_BANG" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+
+        <aside class="detail-sidebar">
+          <div class="sidebar-card">
+            <h3>Status</h3>
+            <p class="value">Active</p>
+          </div>
+          <div class="sidebar-card">
+            <h3>Language</h3>
+            <p class="value">Python 3.11+</p>
+          </div>
+          <div class="sidebar-card">
+            <h3>Stack</h3>
+            <p class="value">Polars &middot; scikit-learn &middot; uv</p>
+          </div>
+          <div class="sidebar-card">
+            <h3>License</h3>
+            <p class="value">GPL-3.0</p>
+          </div>
+        </aside>
+
+      </div>
+
+    </div>
+  </main>
+  <!-- ========== PAGE CONTENT ENDS ========== -->
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; 2026 100% Academics &mdash; We make stuff, sometimes games.</span>
+      <span>
+        <a href="https://github.com/100-Academics" target="_blank" rel="noopener">GitHub</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

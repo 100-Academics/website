@@ -6,27 +6,29 @@
   <title>A Word From Our Sponsors &mdash; 100% Academics</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/sponsors.css">
- </head>
+</head>
 <body>
 
   <!-- NAVBAR -->
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Primary">
     <div class="container">
       <a href="index.html" class="navbar__brand">100<span>%</span> Academics</a>
-      <button class="navbar__toggle" aria-label="Toggle menu" onclick="document.querySelector('.navbar__links').classList.toggle('open')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="3" y1="6" x2="21" y2="6"/>
-          <line x1="3" y1="12" x2="21" y2="12"/>
-          <line x1="3" y1="18" x2="21" y2="18"/>
-        </svg>
-      </button>
-      <ul class="navbar__links">
-        <li><a href="index.html" data-page="index">Home</a></li>
-        <li><a href="projects.html" data-page="projects">Projects</a></li>
-        <li><a href="ottomans.html" data-page="ottomans">Meet the Ottomans</a></li>
-        <li><a href="sponsors.html" data-page="sponsors">Sponsors</a></li>
-        <li><a href="about.html" data-page="about">About</a></li>
-      </ul>
+      <div class="navbar__right">
+        <button class="navbar__toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <ul id="primary-nav" class="navbar__links">
+          <li><a href="index.html" data-page="index">Home</a></li>
+          <li><a href="projects.html" data-page="projects">Projects</a></li>
+          <li><a href="ottomans.html" data-page="ottomans">Meet the Ottomans</a></li>
+          <li><a href="sponsors.html" data-page="sponsors">Sponsors</a></li>
+          <li><a href="about.html" data-page="about">About</a></li>
+        </ul>
+      </div>
     </div>
   </nav>
 
@@ -64,12 +66,13 @@
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container">
-      <span>&copy; 2025 100% Academics &mdash; We make stuff, sometimes games.</span>
+      <span>&copy; 2026 100% Academics &mdash; We make stuff, sometimes games.</span>
       <span>
         <a href="https://github.com/100-Academics" target="_blank" rel="noopener">GitHub</a>
       </span>
     </div>
   </footer>
 
+  <script src="js/site.js"></script>
 </body>
 </html>
